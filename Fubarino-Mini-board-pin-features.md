@@ -102,12 +102,12 @@ There are two DSPI ports on the Fubarino Mini.
 
 ### DSPI1 // Matches default SPI
 
-|Mini SPI| SD SPI Pin | SPI Label| Arduino Uno Pin|
-|:--:|:---:|:----:|:---:|
-|4|24|SCK, SCLK, CLK| 13| 
-|29|25|SDO, MOSI| 11|
-|27|26|SDI, MISO| 12|
-|30|27|SS, CS| 10|
+|Mini SPI| SPI Label| Arduino Uno Pin|
+|:--:|:----:|:---:|
+|4|SCK, SCLK, CLK| 13| 
+|29|SDO, MOSI| 11|
+|27|SDI, MISO| 12|
+|30|SS, CS| 10|
 
 ```
 #include <DSPI.h>
