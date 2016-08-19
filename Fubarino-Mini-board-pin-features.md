@@ -91,7 +91,8 @@ Here is a simple sketch showing a simple SPI loopback test for the default SPI p
 ##DSPI Example
 There are two DSPI ports on the Fubarino Mini. 
 
-* DSPI0
+### DSPI0
+
 |Mini SPI| SD SPI Pin | SPI Label| Arduino Uno Pin|
 |:--:|:---:|:----:|:---:|
 |3|24|SCK, SCLK, CLK| 13| 
@@ -99,7 +100,8 @@ There are two DSPI ports on the Fubarino Mini.
 |19|26|SDI, MISO| 12|
 |5|27|SS, CS| 10|
 
-* DSPI1 // Matches default SPI
+### DSPI1 // Matches default SPI
+
 |Mini SPI| SD SPI Pin | SPI Label| Arduino Uno Pin|
 |:--:|:---:|:----:|:---:|
 |4|24|SCK, SCLK, CLK| 13| 
