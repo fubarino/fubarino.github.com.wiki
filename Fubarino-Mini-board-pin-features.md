@@ -88,6 +88,52 @@ Here is a simple sketch showing a simple SPI loopback test for the default SPI p
       delay(250);
       x++;
     }
+##DSPI Example
+There are two DSPI ports on the Fubarino Mini. 
+
+* DSPI0
+|Mini SPI| SD SPI Pin | SPI Label| Arduino Uno Pin|
+|:--:|:---:|:----:|:---:|
+|3|24|SCK, SCLK, CLK| 13| 
+|18|25|SDO, MOSI| 11|
+|19|26|SDI, MISO| 12|
+|5|27|SS, CS| 10|
+
+* DSPI1 // Matches default SPI
+|Mini SPI| SD SPI Pin | SPI Label| Arduino Uno Pin|
+|:--:|:---:|:----:|:---:|
+|4|24|SCK, SCLK, CLK| 13| 
+|29|25|SDO, MOSI| 11|
+|27|26|SDI, MISO| 12|
+|30|27|SS, CS| 10|
+
+```
+#include <DSPI.h>
+
+#define SELECT 30
+
+DSPI1 spi;
+char xx;
+
+void setup()
+{
+  Serial.begin(115200);
+  delay(5000);
+  pinMode (SELECT, OUTPUT);
+  spi.begin();
+  spi.setSpeed(10000);
+}
+
+void loop()
+{
+  spi.setSelect(LOW);
+  Serial.print((char)spi.transfer(xx));
+  spi.setSelect(HIGH);
+  delay(250);
+  xx++;
+}
+
+```C++
 
 ##PWM Pins
 * The default pins are 0,4,7,8,9
