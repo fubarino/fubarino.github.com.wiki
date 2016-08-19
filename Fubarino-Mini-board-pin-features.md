@@ -109,7 +109,7 @@ There are two DSPI ports on the Fubarino Mini.
 |27|SDI, MISO| 12|
 |30|SS, CS| 10|
 
-```
+```C++
 #include <DSPI.h>
 
 #define SELECT 30
@@ -135,7 +135,7 @@ void loop()
   xx++;
 }
 
-```C++
+```
 
 ##PWM Pins
 * The default pins are 0,4,7,8,9
