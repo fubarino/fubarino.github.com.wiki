@@ -52,9 +52,20 @@ The default I2C pins for the Wire library are pins 25 and 26.
 * SDA: 26
 
 There is a second I2C channel available on pins 9 and 10 but no library support at the moment.
-##DTWI: Digilent SPI
-There are two I2C ports using the DTWI library
 
+##DTWI: Digilent SPI
+There are two I2C ports using the DTWI library.
+### DTW0
+|Mini TWI | Label| Arduino Uno Pin|
+|:--:|:---:|:---:|
+| 25 |SCL | A5| 
+| 26 |SDA | A4|
+
+### DTW1
+|Mini TWI | Label| Arduino Uno Pin|
+|:--:|:---:|:---:|
+| 10 |SCL | A5| 
+| 9 |SDA | A4|
 
 ##SPI
 * The SPI1 pins are: 4 (SCK2), 27 (SDI2), 29 (SDO2), 30 (SS2)
