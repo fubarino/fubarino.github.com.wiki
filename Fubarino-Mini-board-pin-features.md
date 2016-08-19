@@ -52,12 +52,15 @@ The default I2C pins for the Wire library are pins 25 and 26.
 * SDA: 26
 
 There is a second I2C channel available on pins 9 and 10 but no library support at the moment.
+##DTWI: Digilent SPI
+There are two I2C ports using the DTWI library
+
 
 ##SPI
-* The SPI2 pins are: 4 (SCK2), 27 (SDI2), 29 (SDO2), 30 (SS2)
-* The SPI1 pins are: 3 (SCK1), 19 (SDI1), 18 (SDI1), 17 (SS1) 
+* The SPI1 pins are: 4 (SCK2), 27 (SDI2), 29 (SDO2), 30 (SS2)
+* The SPI0 pins are: 3 (SCK1), 19 (SDI1), 18 (SDI1), 17 (SS1) 
 
-Note that SPI2 is the 'default' SPI port, and is what is used with the Arduino SPI.h library.
+Note that SPI1 is the 'default' SPI port, and is what is used with the Arduino SPI.h library.
 
 |Mini SPI| SD SPI Pin | SPI Label| Arduino Uno Pin|
 |:--:|:---:|:----:|:---:|
@@ -68,6 +71,7 @@ Note that SPI2 is the 'default' SPI port, and is what is used with the Arduino S
 
 Here is a simple sketch showing a simple SPI loopback test for the default SPI port:
 
+```C++
     // SPI Loopback test - connect MISO and MOSI
     #include <SPI.h>
 
@@ -88,6 +92,7 @@ Here is a simple sketch showing a simple SPI loopback test for the default SPI p
       delay(250);
       x++;
     }
+```
 ##DSPI Example
 There are two DSPI ports on the Fubarino Mini. 
 
@@ -142,7 +147,8 @@ void loop()
 
 This sample sketch shows all five of the PWM outputs running:
 
-    void setup()  {
+ ```C++
+   void setup()  {
     } 
     
     int x = 0;
@@ -159,7 +165,7 @@ This sample sketch shows all five of the PWM outputs running:
         x = 0;
       }
     }
-
+```
 Note that like most other digital type functions, these default pins can be re-mapped using PPS calls.
 
 ##Interrupts
@@ -168,7 +174,7 @@ Note that like most other digital type functions, these default pins can be re-m
 * Pin 24 is INT0, Pin 3 is INT1, Pin 0 is INT2, Pin 6 is INT3 and Pin 4 is INT5
 
 Here is a sketch showing how to use these interrupts. 
-
+```C++
 	// Move a wire from pin 12 to each of the hardware interrupt pins to show that
 	// they print out the proper message.
 	#define pinSrc 12 // used as external interrupt stimulator
@@ -240,6 +246,7 @@ Here is a sketch showing how to use these interrupts.
 	  digitalWrite(PIN_LED1, !digitalRead(PIN_LED1));
 	  Serial.println("int4Handler() triggered");
 	}
+```
 
 ##PPS Peripheral Pin Select
 
