@@ -51,34 +51,34 @@ The default I2C pins for the Wire library are pins 25 and 26.
 * SCL: 25
 * SDA: 26
 
-There is a second I2C channel available on pins 9 and 10 but no library support at the moment.
+There is a second I2C channel available on pins 9 and 10 but no wire library support at the moment.
 
-##DTWI: Digilent SPI
+##DTWI: Digilent TWI (I2C)
 There are two I2C ports using the DTWI library.
-### DTW0
+### DTWI0
 |Mini TWI | Label| Arduino Uno Pin|
 |:--:|:---:|:---:|
 | 25 |SCL | A5| 
 | 26 |SDA | A4|
 
-### DTW1
+### DTWI1
 |Mini TWI | Label| Arduino Uno Pin|
 |:--:|:---:|:---:|
 | 10 |SCL | A5| 
 | 9 |SDA | A4|
 
 ##SPI
-* The SPI1 pins are: 4 (SCK2), 27 (SDI2), 29 (SDO2), 30 (SS2)
-* The SPI0 pins are: 3 (SCK1), 19 (SDI1), 18 (SDI1), 17 (SS1) 
+* The SPI0 pins are: 3 (SCK1), 19 (SDI1), 18 (SDI1), 17 (SS1)
+* The SPI1 pins are: 4 (SCK2), 27 (SDI2), 29 (SDO2), 30 (SS2) 
 
-Note that SPI1 is the 'default' SPI port, and is what is used with the Arduino SPI.h library.
+Note that SPI0 is the 'default' SPI port, and is what is used with the Arduino SPI.h library.
 
 |Mini SPI| SD SPI Pin | SPI Label| Arduino Uno Pin|
 |:--:|:---:|:----:|:---:|
-|4|24|SCK, SCLK, CLK| 13| 
-|29|25|SDO, MOSI| 11|
-|27|26|SDI, MISO| 12|
-|30|27|SS, CS| 10|
+|3|24|SCK, SCLK, CLK| 13| 
+|18|25|SDO, MOSI| 11|
+|19|26|SDI, MISO| 12|
+|17|27|SS, CS| 10|
 
 Here is a simple sketch showing a simple SPI loopback test for the default SPI port:
 
@@ -86,7 +86,7 @@ Here is a simple sketch showing a simple SPI loopback test for the default SPI p
     // SPI Loopback test - connect MISO and MOSI
     #include <SPI.h>
 
-    const int slaveSelectPin = 30;
+    const int slaveSelectPin = 17;
     char x;
 
     void setup() {
@@ -107,16 +107,16 @@ Here is a simple sketch showing a simple SPI loopback test for the default SPI p
 ##DSPI Example
 There are two DSPI ports on the Fubarino Mini. 
 
-### DSPI0
+### DSPI0 // Matches default Arduino SPI library SPI port
 
 |Mini SPI| SD SPI Pin | SPI Label| Arduino Uno Pin|
 |:--:|:---:|:----:|:---:|
 |3|24|SCK, SCLK, CLK| 13| 
 |18|25|SDO, MOSI| 11|
 |19|26|SDI, MISO| 12|
-|5|27|SS, CS| 10|
+|17|27|SS, CS| 10|
 
-### DSPI1 // Matches default SPI
+### DSPI1 
 
 |Mini SPI| SPI Label| Arduino Uno Pin|
 |:--:|:----:|:---:|
