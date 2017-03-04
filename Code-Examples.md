@@ -8,7 +8,7 @@
 // INT0 = Pin4, INT1 = Pin0, INT2 = Pin1, INT3 = Pin2, INT4 = Pin3)
 // To run this test, you must take a wire and connect pin 12 to
 // pin 0 (INT1). We then toggle pin 12 as an output to stimulate
-// an external interrupt occuring on pin 0 (INT1).
+// an external interrupt occurring on pin 0 (INT1).
 // When a RISING edge is detected on INT1 (pin0), the attached
 // function (intButton()) will get called. In that function we
 // toggle the LED. So if you have the wire from pin 12 to pin 0,
@@ -157,7 +157,7 @@ void loop() {
 
 ``` C
 // This simple sketch reads all 15 analog inputs on the FubarinoSD
-// and prints them out to the USB seiral port as voltages (from 
+// and prints them out to the USB serial port as voltages (from 
 // 0.0 to 3.3 V
 
 void setup() {
@@ -210,20 +210,20 @@ void loop() {
 
 ``` C
 // SPI Loopback test - connect MISO and MOSI
-// If you see incrementing numbers on the serial
+// If you see incrementint numbers on the serial
 // output then you know the SPI port is working
 // and MISO and MISO are connected together.
 // Watch the Slave Select Pin and the CLK
-// pin with a logic anayzler or oscilloscope to
+// pin with a logic analyzer or oscilloscope to
 // see them working too.
 //
 // FubarinoMini Pins for hardware SPI library:
-// SS (slave select) - just a GPIO defined in sketch - 9
-// MISO (SDI) - 27
-// MOSI (SDO) - 29
-// SCK (clock) - 4
+// SS (slave/chip select) - 5 (just a GPIO - can change to any pin)
+// MISO (SDI) - 19
+// MOSI (SDO) - 18
+// SCK (clock) - 3
 //
-// FubarinoSD Pins for harwdare SPI library:
+// FubarinoSD Pins for hardware SPI library:
 // SS (slave select) - just a GPIO defined in sketch - 9
 // MISO (SDI)  - 25
 // MOSI (SDO)  - 26
@@ -231,12 +231,16 @@ void loop() {
 
 #include <SPI.h>
 
-const int slaveSelectPin = 9;
+const int slaveSelectPin = 5;
 char x;
 
 void setup() {
   Serial.begin(115200);
-  delay(5000);
+  while(!Serial)
+  {
+    ;
+  }
+  delay(1000);
   pinMode (slaveSelectPin, OUTPUT);
   SPI.begin(); 
 }
