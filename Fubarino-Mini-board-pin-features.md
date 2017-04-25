@@ -1,7 +1,7 @@
 #Fubarino Mini :: Pin Features
 ====
 
-##Serial Options
+## Serial Options
 * USB serial init: Serial.begin()
 * UART1: On board serial1 pins 17tx, 18rx: Serial0.begin()
 * UART2: On board serial2 pins 26tx, 25rx: Serial1.begin()
@@ -36,16 +36,16 @@ Here is a short sketch showing all three serial ports in use:
       delay(250);
     }
 
-##PRG Button
+## PRG Button
 * PIN_BTN1 defined as pin 16
 * PIN_BTN1 is labeled the PRG Button
 * To enable: `pinMode(PIN_BTN1, INPUT);`
 
-##On Board LED
+## On Board LED
 * PIN_LED1 defined as pin 1 
 * To enable: `pinMode(PIN_LED1, OUTPUT);`
 
-##I2C
+## I2C
 The default I2C pins for the Wire library are pins 25 and 26.
 
 * SCL: 25
@@ -53,7 +53,7 @@ The default I2C pins for the Wire library are pins 25 and 26.
 
 There is a second I2C channel available on pins 9 and 10 but no wire library support at the moment.
 
-##DTWI: Digilent TWI (I2C)
+## DTWI: Digilent TWI (I2C)
 There are two I2C ports using the DTWI library.
 ### DTWI0
 |Mini TWI | Label| Arduino Uno Pin|
@@ -67,7 +67,7 @@ There are two I2C ports using the DTWI library.
 | 10 |SCL | A5| 
 | 9 |SDA | A4|
 
-##SPI
+## SPI
 * The SPI0 pins are: 3 (SCK1), 19 (SDI1), 18 (SDI1), 17 (SS1)
 * The SPI1 pins are: 4 (SCK2), 27 (SDI2), 29 (SDO2), 30 (SS2) 
 
@@ -153,7 +153,7 @@ void loop()
 
 ```
 
-##PWM Pins
+## PWM Pins
 * The default pins are 0,4,7,8,9
 
 This sample sketch shows all five of the PWM outputs running:
@@ -259,7 +259,7 @@ Here is a sketch showing how to use these interrupts.
 	}
 ```
 
-##PPS Peripheral Pin Select
+## PPS Peripheral Pin Select
 
 The PIC32MX250 part used on Fubarino Mini has a Peripheral Pin Select function for almost all of its digital I/O pins. When writing sketches for the Fubarino Mini, you have two choices. You can use the default PPS mappings of the peripheral pins (as listed in the above sections), or, if you want to change the PPS mapping for a pin r peripheral, you will need to add your own calls to the PPS mapping system to change from the default mappings. This is done using the PPS functions (ppsInputSelect() and ppsOutputSelect()) before trying to use the peripheral. [See the example code on the Fubarino Mini Github site for more detailed information.](Fubarino-Mini-pps)
 
