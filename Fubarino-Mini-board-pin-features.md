@@ -179,7 +179,7 @@ This sample sketch shows all five of the PWM outputs running:
 ```
 Note that like most other digital type functions, these default pins can be re-mapped using PPS calls.
 
-##Interrupts
+## Interrupts
 
 * The Fubarino Mini has hardware interrupts on pins 24 (non-PPS), 3 (PPS), 0 (PPS), 6 (PPS) and 4 (PPS)
 * Pin 24 is INT0, Pin 3 is INT1, Pin 0 is INT2, Pin 6 is INT3 and Pin 4 is INT5
