@@ -29,7 +29,7 @@ The pins are 1,2 and 29,28
 * 24: SCK, 25: SDI(Serial Data In), 26: SDO (Serial Data Out), 27: SS
 NOTE (From the ChipKit Wiki):
 
-SPI (default, spi.h uses this one) - DSPI0
+SPI (default, spi.h uses this one) = DSPI0 = PIC32 HW SPI2
 
 | SPI Pin | SPI Label | Arduino Uno Pin|
 |:---:|:----:|:---:|
@@ -38,7 +38,7 @@ SPI (default, spi.h uses this one) - DSPI0
 |26|SDO, MOSI| 12|
 |27|SS, CS| 10|
 
-SPI1 - DSPI1 (only on Fubarino v1.5)
+DSPI1 = PIC32 HW SPI3 (only on Fubarino v1.5)
 
 | SPI Pin | SPI Label | 
 |:---:|:----:|
@@ -47,14 +47,14 @@ SPI1 - DSPI1 (only on Fubarino v1.5)
 |9|SDO, MOSI| 
 |1|SS, CS|
 
-SPI2 - DSPI2 (only on Fubarino v1.5)
+DSPI2 = PIC32 HW SPI4 (only on Fubarino v1.5)
 
 | SPI Pin | SPI Label | 
 |:---:|:----:|
-|X|SCK, SCLK, CLK|  
-|X|SDI, MISO| 
-|X|SDO, MOSI| 
-|X|SS, CS|
+|43|SCK, SCLK, CLK|  
+|28|SDI, MISO| 
+|29|SDO, MOSI| 
+|37|SS, CS|
 
 The SPI interface on AVR microcontrollers uses four signals labeled SS (slave select), MISO (master in/slave out), MOSI (master out/slave in) and SCK (serial clock). On AVR microcontrollers, MISO and MOSI switch direction depending on whether the SPI controller is enabled in master mode or slave mode.
 
