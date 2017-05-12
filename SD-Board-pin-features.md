@@ -1,20 +1,20 @@
-##Serial Options
+## Serial Options
 * USB serial init: Serial.begin()
 * On board serial1 pins 8rx, 9tx: Serial0.begin()
 * On board serial2 pins 28rx, 29tx: Serial1.begin()
 
-##PRG Button
+## PRG Button
 * PIN_BTN1 defined to access the PRG Button as pin 23
 * To enable: `pinMode(PIN_BTN1, INPUT);`
 
-##On Board LED
+## On Board LED
 * PIN_LED1 defined as pin 21 
 * To enable: `pinMode(PIN_LED1, OUTPUT);`
 
-##PWM Pins
+## PWM Pins
 * The Pins are 4,7,8,9,10
 
-##I2C
+## I2C
 Pins 1 & 2 are the default I2C interface for the TwoWire (Wire.h) library.
 
 * SDA1: 1
@@ -24,7 +24,7 @@ Pins 1 & 2 are the default I2C interface for the TwoWire (Wire.h) library.
 
 The pins are 1,2 and 29,28
 
-##SPI
+## SPI
 * The SPI pins are: 24, 25, 26, 27
 * 24: SCK, 25: SDI(Serial Data In), 26: SDO (Serial Data Out), 27: SS
 NOTE (From the ChipKit Wiki):
